@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulaire BTS Electrotechnique</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #0f1923;
+            color: #fff;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, #0064c8, #003d7a);
+            padding: 24px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,100,200,0.4);
+        }
+
+        header h1 {
+            font-size: 2em;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+        header p {
+            color: #ffc800;
+            margin-top: 6px;
+            font-size: 1.1em;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            padding: 10px 22px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-weight: bold;
+            transition: all 0.3s;
+            opacity: 0.6;
+        }
+
+        .nav-btn.active { opacity: 1; transform: scale(1.05); }
+        .nav-btn:hover { opacity: 1; transform: scale(1.05); }
+
+        .btn-all  { background: #444; color: #fff; }
+        .btn-mag  { background: #0064c8; color: #fff; }
+        .btn-tra  { background: #32b432; color: #fff; }
+        .btn-sch  { background: #008250; color: #fff; }
+        .btn-mcc  { background: #dc7800; color: #fff; }
+
+        .mode-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 0 20px 20px;
+            flex-wrap: wrap;
+        }
+
+        .mode-btn {
+            padding: 8px 20px;
+            border-radius: 20px;
+            border: 2px solid #444;
+            background: transparent;
+            color: #aaa;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .mode-btn.active {
+            background: #ffc800;
+            border-color: #ffc800;
+            color: #000;
+            font-weight: bold;
+        }
+
+        /* ── MODE FORMULES ── */
+        #mode-formules { display: block; }
+        #mode-quiz     { display: none; }
+        #mode-flash    { display: none; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+            padding: 0 20px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: #1a2535;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: transform 0.2s;
+        }
+
+        .card:hover { transform: translateY(-3px); }
+
+        .card-header {
+            padding: 10px 16px;
+            font-size: 0.85em;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .card-body {
+            padding: 14px 16px;
+        }
+
+        .card-nom {
+            font-size: 0.9em;
+            color: #aaa;
+            margin-bottom: 6px;
+        }
+
+        .card-formule {
+            font-size: 1.15em;
+            font-weight: bold;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            background: #0d1520;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        /* ── MODE QUIZ ── */
+        #quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .quiz-score {
+            text-align: center;
+            font-size: 1.1em;
+            color: #ffc800;
+            margin-bottom: 20px;
+        }
+
+        .quiz-card {
+            background: #1a2535;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .quiz-chapitre {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            opacity: 0.7;
+        }
+
+        .quiz-question {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-bottom: 30px;
+            color: #ffc800;
+        }
+
+        .quiz-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .quiz-opt {
+            padding: 14px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background: #0d1520;
+            color: #fff;
+            cursor: pointer;
+            font-size: 0.95em;
+            font-family: 'Courier New', monospace;
+            transition: all 0.2s;
+        }
+
+        .quiz-opt:hover { border-color: #ffc800; }
+        .quiz-opt.correct { border-color: #32b432; background: #1a3a1a; color: #32b432; }
+        .quiz-opt.wrong   { border-color: #c83232; background: #3a1a1a; color: #c83232; }
+
+        .quiz-next {
+            padding: 12px 32px;
+            background: #0064c8;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            display: none;
+            margin: 0 auto;
+        }
+
+        .quiz-result {
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .quiz-result h2 {
+            font-size: 2em;
+            color: #ffc800;
+            margin-bottom: 10px;
+        }
+
+        .quiz-result p {
+            font-size: 1.2em;
+            color: #aaa;
+            margin-bottom: 30px;
+        }
+
+        .btn-restart {
+            padding: 12px 32px;
+            background: #32b432;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        /* ── MODE FLASHCARD ── */
+        #flash-container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .flash-progress {
+            color: #aaa;
+            margin-bottom: 16px;
+        }
+
+        .flashcard {
+            background: #1a2535;
+            border-radius: 20px;
+            padding: 50px 30px;
+            min-height: 220px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+            transition: transform 0.15s;
+            position: relative;
+        }
+
+        .flashcard:hover { transform: scale(1.02); }
+
+        .flash-label {
+            font-size: 0.8em;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            opacity: 0.5;
+            margin-bottom: 16px;
+        }
+
+        .flash-content {
+            font-size: 1.5em;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            color: #ffc800;
+        }
+
+        .flash-hint {
+            margin-top: 20px;
+            font-size: 0.85em;
+            color: #555;
+        }
+
+        .flash-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 24px;
+        }
+
+        .flash-btn {
+            padding: 12px 28px;
+            border-radius: 25px;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .flash-btn:hover { transform: scale(1.05); }
+        .btn-su  { background: #32b432; color: #fff; }
+        .btn-rev { background: #c83232; color: #fff; }
+        .btn-nxt { background: #0064c8; color: #fff; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>⚡ ELECTROTECHNIQUE</h1>
+    <p>Formulaire de révision — BTS</p>
+</header>
+
+<nav>
+    <button class="nav-btn btn-all active" onclick="filtrer('all', this)">Tout</button>
+    <button class="nav-btn btn-mag" onclick="filtrer('mag', this)">Circuits Magnétiques</button>
+    <button class="nav-btn btn-tra" onclick="filtrer('tra', this)">Transformateurs</button>
+    <button class="nav-btn btn-sch" onclick="filtrer('sch', this)">Schéma Equiv.</button>
+    <button class="nav-btn btn-mcc" onclick="filtrer('mcc', this)">Machine CC</button>
+</nav>
+
+<div class="mode-bar">
+    <button class="mode-btn active" onclick="setMode('formules', this)">📋 Formules</button>
+    <button class="mode-btn" onclick="setMode('flash', this)">🃏 Flashcards</button>
+    <button class="mode-btn" onclick="setMode('quiz', this)">🎯 Quiz</button>
+</div>
+
+<!-- MODE FORMULES -->
+<div id="mode-formules">
+    <div class="grid" id="grid-formules"></div>
+</div>
+
+<!-- MODE FLASHCARD -->
+<div id="mode-flash">
+    <div id="flash-container">
+        <div class="flash-progress" id="flash-progress"></div>
+        <div class="flashcard" id="flashcard" onclick="retournerFlash()">
+            <div class="flash-label" id="flash-label">Question</div>
+            <div class="flash-content" id="flash-content"></div>
+            <div class="flash-hint" id="flash-hint">👆 Cliquer pour voir la réponse</div>
+        </div>
+        <div class="flash-buttons" id="flash-buttons" style="display:none">
+            <button class="flash-btn btn-su"  onclick="flashSuivant(true)">✅ Su</button>
+            <button class="flash-btn btn-rev" onclick="flashSuivant(false)">🔁 À revoir</button>
+        </div>
+        <div class="flash-buttons" id="flash-next" style="display:none">
+            <button class="flash-btn btn-nxt" onclick="flashSuivant(null)">➡️ Suivant</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODE QUIZ -->
+<div id="mode-quiz">
+    <div id="quiz-container">
+        <div class="quiz-score" id="quiz-score"></div>
+        <div id="quiz-content"></div>
+    </div>
+</div>
+
+<script>
+const DATA = [
+    // Circuits Magnétiques
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Reluctance",        formule: "R = (1/μ) × (l/S)" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Théorème Ampère",   formule: "N × I = H × L" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Relation B-H",      formule: "B = μ × H" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Flux magnétique",   formule: "φ = B × S" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Loi Hopkinson",     formule: "N × I = R × φ" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Loi de Faraday",    formule: "e = −dφ(t)/dt" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Inductance",        formule: "L = N² / R  [H]" },
+    { cat: "mag", catNom: "Circuits Magnétiques", couleur: "#0064c8", nom: "Flux concatené",    formule: "N × φ = L × I" },
+
+    // Transformateurs
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Rapport de transformation", formule: "m = U2/U1 = N2/N1" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Tension enroulement",        formule: "ua = Na × dφ/dt" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Tension maximale",           formule: "Umax = U2eff × √2" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Réactance",                  formule: "Xc = L × ω" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Pertes Joule",               formule: "Pj = R × I²" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Rendement",                  formule: "η = P2 / P1" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Rendement détaillé",         formule: "η = P2/(P2+Pfer+Pj)" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Chute de tension",           formule: "ΔU2 = U0 − U2" },
+    { cat: "tra", catNom: "Transformateurs", couleur: "#32b432", nom: "Chute de tension complète",  formule: "ΔU2 = I2(R2cosφ + X2sinφ)" },
+
+    // Schéma équivalent
+    { cat: "sch", catNom: "Schéma Équivalent Transfo", couleur: "#008250", nom: "m — rapport de transformation", formule: "m = N2/N1  (secondaire/primaire)" },
+    { cat: "sch", catNom: "Schéma Équivalent Transfo", couleur: "#008250", nom: "R fictive (pertes fer)",         formule: "Modélise les pertes dans le noyau" },
+    { cat: "sch", catNom: "Schéma Équivalent Transfo", couleur: "#008250", nom: "Inductance de magnétisation",    formule: "Modélise la magnétisation du noyau" },
+    { cat: "sch", catNom: "Schéma Équivalent Transfo", couleur: "#008250", nom: "Lh — inductance de fuite",       formule: "Ramenée au secondaire" },
+    { cat: "sch", catNom: "Schéma Équivalent Transfo", couleur: "#008250", nom: "Rs — résistance enroulements",   formule: "Résistance ramenée au secondaire" },
+
+    // Machine CC
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Moteur",          formule: "U = E + R × I" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Génératrice",      formule: "U = E − R × I" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "FEM",              formule: "E = K × φ × Ω" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Puissance em.",    formule: "Pem = E × I" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Couple em.",       formule: "Tem = Pem / Ω" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Couple Cem",       formule: "Cem = K × φ × I" },
+    { cat: "mcc", catNom: "Machine CC (MCC)", couleur: "#dc7800", nom: "Couple utile",     formule: "Tu = Pu / Ω" },
+];
+
+let filtreActuel = "all";
+let modeActuel   = "formules";
+
+// ── FILTRE & MODE ──────────────────────────────────────
+function filtrer(cat, btn) {
+    filtreActuel = cat;
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    if (modeActuel === 'formules') renderFormules();
+    if (modeActuel === 'flash')   initFlash();
+    if (modeActuel === 'quiz')    initQuiz();
+}
+
+function setMode(mode, btn) {
+    modeActuel = mode;
+    document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('mode-formules').style.display = mode === 'formules' ? 'block' : 'none';
+    document.getElementById('mode-flash').style.display    = mode === 'flash'    ? 'block' : 'none';
+    document.getElementById('mode-quiz').style.display     = mode === 'quiz'     ? 'block' : 'none';
+    if (mode === 'formules') renderFormules();
+    if (mode === 'flash')    initFlash();
+    if (mode === 'quiz')     initQuiz();
+}
+
+function getData() {
+    return filtreActuel === 'all' ? DATA : DATA.filter(d => d.cat === filtreActuel);
+}
+
+// ── MODE FORMULES ──────────────────────────────────────
+function renderFormules() {
+    const grid = document.getElementById('grid-formules');
+    grid.innerHTML = '';
+    getData().forEach(item => {
+        grid.innerHTML += `
+        <div class="card">
+            <div class="card-header" style="background:${item.couleur}">${item.catNom}</div>
+            <div class="card-body">
+                <div class="card-nom">${item.nom}</div>
+                <div class="card-formule">${item.formule}</div>
+            </div>
+        </div>`;
+    });
+}
+
+// ── MODE FLASHCARD ─────────────────────────────────────
+let flashData = [], flashIdx = 0, flashRetourne = false, flashSu = 0, flashRevoir = 0;
+
+function initFlash() {
+    flashData = shuffle([...getData()]);
+    flashIdx = 0; flashSu = 0; flashRevoir = 0;
+    afficherFlash();
+}
+
+function afficherFlash() {
+    if (flashIdx >= flashData.length) {
+        document.getElementById('flash-container').innerHTML = `
+            <div class="quiz-result">
+                <h2>🎉 Terminé !</h2>
+                <p>✅ Sus : ${flashSu} &nbsp; 🔁 À revoir : ${flashRevoir}</p>
+                <button class="btn-restart" onclick="initFlash()">Recommencer</button>
+            </div>`;
+        return;
+    }
+    const item = flashData[flashIdx];
+    flashRetourne = false;
+    document.getElementById('flash-progress').textContent =
+        `${flashIdx + 1} / ${flashData.length}  —  ✅ ${flashSu}  🔁 ${flashRevoir}`;
+    document.getElementById('flash-label').textContent   = "Nom de la formule";
+    document.getElementById('flash-content').textContent = item.nom;
+    document.getElementById('flash-hint').style.display  = 'block';
+    document.getElementById('flash-hint').textContent    = '👆 Cliquer pour voir la formule';
+    document.getElementById('flashcard').style.borderColor = 'transparent';
+    document.getElementById('flash-buttons').style.display = 'none';
+    document.getElementById('flash-next').style.display    = 'none';
+}
+
+function retournerFlash() {
+    if (flashRetourne) return;
+    flashRetourne = true;
+    const item = flashData[flashIdx];
+    document.getElementById('flash-label').textContent   = item.catNom;
+    document.getElementById('flash-content').textContent = item.formule;
+    document.getElementById('flash-hint').style.display  = 'none';
+    document.getElementById('flash-buttons').style.display = 'flex';
+}
+
+function flashSuivant(su) {
+    if (su === true)  flashSu++;
+    if (su === false) { flashRevoir++; flashData.push(flashData[flashIdx]); }
+    flashIdx++;
+    document.getElementById('flash-buttons').style.display = 'none';
+    afficherFlash();
+}
+
+// ── MODE QUIZ ──────────────────────────────────────────
+let quizData = [], quizIdx = 0, quizScore = 0, quizRepondu = false;
+
+function initQuiz() {
+    quizData = shuffle([...getData()]);
+    quizIdx = 0; quizScore = 0;
+    afficherQuiz();
+}
+
+function afficherQuiz() {
+    if (quizIdx >= quizData.length) {
+        document.getElementById('quiz-content').innerHTML = `
+            <div class="quiz-result">
+                <h2>🎯 ${quizScore} / ${quizData.length}</h2>
+                <p>${quizScore === quizData.length ? "Parfait ! 🏆" : quizScore >= quizData.length*0.7 ? "Très bien ! 👍" : "Continue à réviser 💪"}</p>
+                <button class="btn-restart" onclick="initQuiz()">Recommencer</button>
+            </div>`;
+        document.getElementById('quiz-score').textContent = '';
+        return;
+    }
+
+    quizRepondu = false;
+    const item = quizData[quizIdx];
+    document.getElementById('quiz-score').textContent =
+        `Question ${quizIdx+1}/${quizData.length}  —  Score : ${quizScore}`;
+
+    // 3 mauvaises réponses aléatoires
+    const autres = DATA.filter(d => d.formule !== item.formule);
+    const mauvaises = shuffle(autres).slice(0, 3).map(d => d.formule);
+    const options = shuffle([item.formule, ...mauvaises]);
+
+    document.getElementById('quiz-content').innerHTML = `
+        <div class="quiz-card">
+            <div class="quiz-chapitre">${item.catNom}</div>
+            <div class="quiz-question">${item.nom}</div>
+            <div class="quiz-options">
+                ${options.map(opt => `
+                    <button class="quiz-opt" onclick="repondre(this, '${opt.replace(/'/g,"\\'")}', '${item.formule.replace(/'/g,"\\'")}')">
+                        ${opt}
+                    </button>`).join('')}
+            </div>
+            <button class="quiz-next" id="quiz-next-btn" onclick="quizSuivant()">Question suivante ➡️</button>
+        </div>`;
+}
+
+function repondre(btn, choix, bonne) {
+    if (quizRepondu) return;
+    quizRepondu = true;
+    document.querySelectorAll('.quiz-opt').forEach(b => {
+        if (b.textContent.trim() === bonne) b.classList.add('correct');
+    });
+    if (choix === bonne) { quizScore++; }
+    else { btn.classList.add('wrong'); }
+    document.getElementById('quiz-next-btn').style.display = 'block';
+}
+
+function quizSuivant() {
+    quizIdx++;
+    afficherQuiz();
+}
+
+// ── UTILS ──────────────────────────────────────────────
+function shuffle(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i+1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+// Init
+renderFormules();
+</script>
+</body>
+</html>
